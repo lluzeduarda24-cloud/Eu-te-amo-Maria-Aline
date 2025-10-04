@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Eu te amo, Maria Aline</title>
+    <style>
+        body {
+            background-color: #fff0f5;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+        h1 {
+            color: #ff3366;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            font-size: 20px;
+        }
+        li {
+            margin: 5px 0;
+        }
+        .final-message {
+            margin-top: 30px;
+            font-size: 24px;
+            color: #ff3366;
+        }
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            color: #ff3366;
+            animation: floatUp 2s ease-out forwards;
+        }
+        @keyframes floatUp {
+            0% {opacity: 1; transform: translateY(0);}
+            100% {opacity: 0; transform: translateY(-200px);}
+        }
+    </style>
+</head>
+<body>
+    <h1>Eu te amo, Maria Aline ❤️</h1>
+    <ul id="loveList"></ul>
+    <div class="final-message">
+        Cada palavra aqui é um Eu te amo dito em 100 idiomas diferentes.<br>
+        Eu te amo em todos os universos. 💘
+    </div>
+
+    <script>
+        const loves = [
+            "Eu te amo (Português)", "I love you (Inglês)", "Te amo (Espanhol)", 
+            "Je t'aime (Francês)", "Ich liebe dich (Alemão)", "Ti amo (Italiano)",
+            "愛してる (Japonês)", "사랑해 (Coreano)", "Я тебя люблю (Russo)", 
+            "أنا أحبك (Árabe)", "मैं तुमसे प्यार करता हूँ (Hindi)", "我爱你 (Chinês)", 
+            "Mahal kita (Filipino)", "Te iubesc (Romeno)", "Jeg elsker dig (Dinamarquês)", 
+            "Jeg elsker deg (Norueguês)", "Jeg elsker dig (Dinamarquês)", "Kocham cię (Polonês)", 
+            "S'agapo (Grego)", "Aloha wau ia 'oe (Havaiano)", "Ek het jou lief (Africâner)", 
+            "Ik hou van jou (Holandês)", "Ikh hartsik dikh lib (Yídiche)", "Te dua (Albanês)", 
+            "Volim te (Sérvio)", "Es tevi miilu (Letão)", "Mi amas vin (Esperanto)", 
+            "Nakupenda (Suaíli)", "Ti voglio bene (Italiano)", "Te dua shume (Albanês)", 
+            "Mwen renmen ou (Crioulo Haitiano)", "Aishiteru (Japonês)", "Te iubesc mult (Romeno)", 
+            "Saya cinta padamu (Indonésio)", "Ek is lief vir jou (Africâner)", "Seni seviyorum (Turco)", 
+            "Ngiyakuthanda (Zulu)", "Kimi wa suki desu (Japonês)", "Ya tebya lyublyu (Russo)", 
+            "Te quiero (Espanhol)", "Jeg elsker dig højt (Dinamarquês)", "Mo nifẹ rẹ (Iorubá)", 
+            "Jeg elsker dig af hele mit hjerte (Dinamarquês)", "Je t'adore (Francês)", 
+            "Amo-te (Português de Portugal)", "Eshghet daram (Persa)", "Mahal na mahal kita (Filipino)", 
+            "Kocham cię bardzo (Polonês)", "Jeg elsker dig meget (Dinamarquês)", "Te dua shumë (Albanês)", 
+            "Jeg elsker dig (Norueguês)", "Ndinokuda (Shona)", "Mi amas vin multe (Esperanto)", 
+            "Ek het jou baie lief (Africâner)", "Taim i’ngra leat (Irlandês)", "Jag älskar dig (Sueco)", 
+            "Ti amo tanto (Italiano)", "Jeg elsker dig af hele hjertet (Dinamarquês)", "Saranghae (Coreano)", 
+            "Ich hab dich lieb (Alemão)", "Ik hou van jou uit de grond van mijn hart (Holandês)", 
+            "Mahal kita ng lubos (Filipino)", "Ek is lief vir jou van harte (Africâner)", 
+            "Jeg elsker deg av hele mitt hjerte (Norueguês)", "Ik hou van jou heel erg (Holandês)", 
+            "Mi amas vin de tute korpo (Esperanto)", "Wo ai ni (Mandarim)", "Ana behibek (Árabe)", 
+            "S'agapo poly (Grego)", "Ich liebe dich sehr (Alemão)", "Mahal kita ng buong puso (Filipino)", 
+            "Ti amo con tutto il cuore (Italiano)", "Jeg elsker deg virkelig (Norueguês)", 
+            "Ik hou zielsveel van jou (Holandês)", "Ek het jou innig lief (Africâner)", "Je t'aime de tout mon cœur (Francês)", 
+            "Seni çok seviyorum (Turco)", "Jeg elsker dig inderligt (Dinamarquês)", "Te quiero con todo mi corazón (Espanhol)", 
+            "I love you deeply (Inglês)", "Nakupenda sana (Suaíli)", "Volim te mnogo (Sérvio)", 
+            "Jeg elsker dig af hele sjælen (Dinamarquês)", "Mi amas vin profunde (Esperanto)", 
+            "Ti amo con tutto l'anima (Italiano)", "Ich liebe dich innig (Alemão)", "Jeg elsker deg inderlig (Norueguês)", 
+            "Seni bütün kalbimle seviyorum (Turco)", "Te iubesc din toată inima (Romeno)", "Taim i’ngra leat go deo (Irlandês)", 
+            "Ek het jou met my hele hart lief (Africâner)", "Jeg elsker dig med hele mit hjerte (Dinamarquês)", 
+            "Wo ai ni zhen de (Mandarim)", "Te dua pa masë (Albanês)", "Seni kalpten seviyorum (Turco)"
+        ];
+
+        const loveList = document.getElementById('loveList');
+        loves.forEach(love => {
+            const li = document.createElement('li');
+            li.textContent = love;
+            loveList.appendChild(li);
+        });
+
+        // Função para criar corações flutuantes
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.textContent = '❤️';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 2000);
+        }
+
+        // Criar vários corações ao abrir
+        for(let i = 0; i < 30; i++) {
+            setTimeout(createHeart, i * 100);
+        }
+    </script>
+</body>
+</html>
